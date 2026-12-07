@@ -45,6 +45,7 @@ import net.fabricmc.fabric.api.networking.v1.context.PacketContext;
 
 import java.util.List;
 import java.util.Objects;
+import java.util.Optional;
 import java.util.function.Predicate;
 
 import static eu.pb4.slingshot.ModInit.id;
@@ -371,7 +372,7 @@ public class SlingshotItem extends ProjectileWeaponItem implements PolymerItem {
 
     @Override
     public void modifyBasePolymerItemStack(ItemStack out, ItemStack stack, PacketContext context, HolderLookup.Provider lookup) {
-        out.set(DataComponents.CONSUMABLE, new Consumable(getUseDuration(stack, null), ItemUseAnimation.BOW, BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.EMPTY), false, List.of()));
+        out.set(DataComponents.CONSUMABLE, new Consumable(getUseDuration(stack, null), ItemUseAnimation.BOW, Optional.empty(), false, List.of()));
     }
 
     @Override

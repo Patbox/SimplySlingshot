@@ -62,7 +62,7 @@ public abstract class ProjectileMixin extends Entity implements BounceableExt {
             ));
             this.syncVelocity = true;
             this.needsSync = true;
-            this.playSound(SoundEvents.SLIME_BLOCK_FALL, 1, 1);
+            this.playSound(SoundEvents.SLIME_BLOCK.fallSound().orElseThrow(), 1, 1);
             this.onBouncedOff(result);
             SlingshotEvents.ON_BOUNCE.invoker().onBounce((Projectile) (Object) this, old, hitResult);
             cir.setReturnValue(ProjectileDeflection.REVERSE);

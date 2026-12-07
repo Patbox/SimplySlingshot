@@ -50,6 +50,7 @@ import net.minecraft.world.item.*;
 import net.minecraft.world.item.component.FireworkExplosion;
 import net.minecraft.world.item.component.Fireworks;
 import net.minecraft.world.item.component.ItemAttributeModifiers;
+import net.minecraft.world.item.component.TypedEntityData;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.level.Level;
@@ -516,7 +517,7 @@ public class ItemProjectileEntity extends Projectile implements PolymerEntity, I
 
         if (this.stack.getItem() instanceof SpawnEggItem spawnEggItem && this.allowSideEffects) {
             //noinspection unchecked
-            var entityType = (EntityType<Entity>) spawnEggItem.getType(this.stack);
+            var entityType = (EntityType<Entity>) TypedEntityData.getType(stack);
             var callback = EntityType.appendDefaultStackConfig(entity -> {
                 entity.setPos(result.getLocation());
             }, this.level(), this.stack, this.getOwner() instanceof LivingEntity owner ? owner : null);

@@ -67,7 +67,7 @@ public class MirrorLevel extends Level {
     private final MirrorChunkManager chunkManager = new MirrorChunkManager();
 
     public MirrorLevel(Level world) {
-        super((WritableLevelData) world.getLevelData(), world.dimension(), world.registryAccess(), world.dimensionTypeRegistration(), world.isClientSide(), world.isDebug(), 0, 0);
+        super((WritableLevelData) world.getLevelData(), world.dimension(), world.registryAccess(), world.dimensionTypeRegistration(), world.isClientSide(),  0);
         this.world = world;
     }
 
@@ -107,6 +107,11 @@ public class MirrorLevel extends Level {
     }
 
     @Override
+    public Holder<Biome> getUncachedBiome(int x, int y, int z) {
+        return this.world.getUncachedBiome(x, y, z);
+    }
+
+    @Override
     public FluidState getFluidState(BlockPos pos) {
         return this.world.getFluidState(pos);
     }
@@ -133,11 +138,6 @@ public class MirrorLevel extends Level {
     @Override
     public void explode(@Nullable Entity entity, @Nullable DamageSource damageSource, @Nullable ExplosionDamageCalculator behavior, double x, double y, double z, float power, boolean createFire, ExplosionInteraction explosionSourceType, ParticleOptions smallParticle, ParticleOptions largeParticle, WeightedList<ExplosionParticleInfo> blockParticles, Holder<SoundEvent> soundEvent) {
 
-    }
-
-    @Override
-    public String gatherChunkSourceStats() {
-        return "Mirror!" + this.world.gatherChunkSourceStats();
     }
 
     @Nullable
@@ -238,11 +238,6 @@ public class MirrorLevel extends Level {
     @Override
     public List<? extends Player> players() {
         return List.of();
-    }
-
-    @Override
-    public Holder<Biome> getUncachedNoiseBiome(int biomeX, int biomeY, int biomeZ) {
-        return this.world.getUncachedNoiseBiome(biomeX, biomeY, biomeZ);
     }
 
     @Override
